@@ -1,3 +1,18 @@
-src/*.txt
-include/*.txt
-*.toml
+# Legacy C build artifacts
+legacy_c/bin/
+bin/
+*.o
+
+# Rust build artifacts & spec
+rust_compressor/target/
+rust_compressor/spec/
+
+# Assets & generated images
+assets/benchmark_100/
+images/
+
+# Benchmark temporary outputs
+benchmarks/results/*.tmp
+
+# Local agent skills
+.agents/

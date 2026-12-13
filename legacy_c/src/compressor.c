@@ -48,10 +48,12 @@ int main(int argc, char *argv[])
     BITMAPINFOHEADER InfoHeader; /* Info header */
     //  *************************************** INIT CODE ********************************************
 
+    /* Debug print disabled:
     printf("--------- --------- --------- --------- --------- --------- --------- --------- \n");
     printf("--------- ------- >   Conversor de imagens BMP para JPEG!   < ------- --------- \n");
     printf("--------- --------- --------- --------- --------- --------- --------- --------- \n");
     printf("Author: Lucas sales Duarte\n\n");
+    */
 
     // test if the user has provided the input and output file names
     if (argc < 4)
@@ -92,26 +94,36 @@ int main(int argc, char *argv[])
 
     
     //  ************************************ PREPARE THE FILES ***********************************************
-    size_t size_source_name = strlen("./") + strlen(argv[2]) + 1;
-    size_t size_result_name = strlen("./") + strlen(argv[3]) + 1;
+    int source_has_prefix = (argv[2][0] == '/' || strncmp(argv[2], "./", 2) == 0 || strncmp(argv[2], "../", 3) == 0);
+    int result_has_prefix = (argv[3][0] == '/' || strncmp(argv[3], "./", 2) == 0 || strncmp(argv[3], "../", 3) == 0);
+    size_t size_source_name = (source_has_prefix ? 0 : strlen("./")) + strlen(argv[2]) + 1;
+    size_t size_result_name = (result_has_prefix ? 0 : strlen("./")) + strlen(argv[3]) + 1;
 
     char *source_name = (char *)malloc(size_source_name * sizeof(char));
     char *result_name = (char *)malloc(size_result_name * sizeof(char));
-    source_name[0] = '\0';
-    result_name[0] = '\0';
-    strcat(source_name, "./");
-    strcat(source_name, argv[2]);
-    strcat(result_name, "./");
-    strcat(result_name, argv[3]);
+    if (source_has_prefix) {
+        strcpy(source_name, argv[2]);
+    } else {
+        strcpy(source_name, "./");
+        strcat(source_name, argv[2]);
+    }
+    if (result_has_prefix) {
+        strcpy(result_name, argv[3]);
+    } else {
+        strcpy(result_name, "./");
+        strcat(result_name, argv[3]);
+    }
+    /* Debug print disabled:
     printf("-> Image\n\t- Source file: %s\n\n", source_name);
     printf("-> Image\n\t- result file: %s\n\n", result_name);
+    */
     if (!(input = fopen(source_name, "rb")))
     {
 
         printf("Error: could not open input file.\n");
         exit(1);
     }
-    printf("File successfully opened!\n");
+    /* Debug print disabled: printf("File successfully opened!\n"); */
     //  ***********************************************************************************
 
     // Initialize canonical JPEG Huffman tables
@@ -120,7 +132,7 @@ int main(int argc, char *argv[])
     //  ************************************** HEADER ANALISIS *********************************************
     // Load BMP headers
     loadBMPHeaders(input, &FileHeader, &InfoHeader); // Load of the headers to the stack to fast access
-    printHeaders(&FileHeader, &InfoHeader);
+    /* Debug print disabled: printHeaders(&FileHeader, &InfoHeader); */
 
     if (InfoHeader.Height % BLOCK_SIZE != 0 || InfoHeader.Width % BLOCK_SIZE != 0)
     {
@@ -139,8 +151,10 @@ int main(int argc, char *argv[])
     //  ***********************************************************************************
 
     // Number of 8x8 blocks depending on image size
+    /* Debug print disabled:
     printf("Number of 8x8 blocks of Y: %d\n", num_blocks);
     printf("Number of 8x8 blocks of Chr: %d\n", num_blocks_chr);
+    */
 
     //  ********************************** LOAD IMAGE *************************************************
     // Load the entire image into heap memory (supports arbitrary image sizes)
@@ -167,6 +181,7 @@ int main(int argc, char *argv[])
     fillBlocks_chr(blocks_chr, num_blocks_chr, compressed_chromancy, InfoHeader);
     //  ***********************************************************************************
     
+    /* Debug print disabled:
     printf("\n\n\n --------------------- ANTES DCT ---------------------:");
     for (int k = 0; k < 2; k++)
     {
@@ -181,12 +196,14 @@ int main(int argc, char *argv[])
             printf("\n");
         }
     }
+    */
     
     //  ***********************************************************************************
     // Perform DCT on Y and chrominance blocks before Huffman coding
-    printf("\n\n\n ---------------------     DCT     ---------------------:");
+    /* Debug print disabled: printf("\n\n\n ---------------------     DCT     ---------------------:"); */
     applyDCT_Y(blocks_y, num_blocks);
     applyDCT_chr(blocks_chr, num_blocks_chr);
+    /* Debug print disabled:
     printf("\n\n\n ---------------------     DCT    ---------------------:");
 
     for (int k = 0; k < 2; k++)
@@ -202,9 +219,11 @@ int main(int argc, char *argv[])
             printf("\n");
         }
     }
+    */
     //  ***********************************************************************************
 
 
+    /* Debug print disabled:
     printf("\n\n\n --------------------- DCT INVERSA ---------------------:");
     for (int k = 0; k < 2; k++)
     {
@@ -219,6 +238,7 @@ int main(int argc, char *argv[])
             printf("\n");
         }
     }
+    */
 
     const int (*q_table_y)[BLOCK_SIZE] = NULL;
     const int (*q_table_chr)[BLOCK_SIZE] = NULL;
@@ -252,6 +272,7 @@ int main(int argc, char *argv[])
     applyQuantization_chr(blocks_chr, num_blocks_chr, q_table_chr);
 
 
+    /* Debug print disabled:
     printf("\n\n\n --------------------- DCT quantizado em %d ---------------------:", quality);
     for (int k = 0; k < 6; k++)
     {
@@ -267,6 +288,7 @@ int main(int argc, char *argv[])
             printf("\n");
         }
     }
+    */
 
  
 
@@ -391,7 +413,14 @@ int main(int argc, char *argv[])
 
     fclose(fp_bin);
 
-    printf("\nBitstream combinado salvo em '%s'. DC finais -> Y:%d Cb:%d Cr:%d\n", filename_bin, prev_dc_y, prev_dc_cb, prev_dc_cr);
+    /* Debug print disabled: printf("\nBitstream combinado salvo em '%s'. DC finais -> Y:%d Cb:%d Cr:%d\n", filename_bin, prev_dc_y, prev_dc_cb, prev_dc_cr); */
+
+    if (argc >= 5 && strcmp(argv[4], "--encode-only") == 0)
+    {
+        free_blocks_Y(blocks_y, num_blocks);
+        free_blocks_chr(blocks_chr, num_blocks_chr);
+        return 0;
+    }
 
     // 3. HUFFMAN DECODING
     FILE *fp_bin_in = fopen(filename_bin, "rb");
