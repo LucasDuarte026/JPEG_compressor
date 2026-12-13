@@ -595,7 +595,7 @@ void loadBMPHeaders(FILE *fp, BITMAPFILEHEADER *FileHeader, BITMAPINFOHEADER *In
         return;
     }
 
-    printHeaders(FileHeader, InfoHeader);
+    /* Debug print disabled: printHeaders(FileHeader, InfoHeader); */
 }
 
 void leituraHeader(FILE *F, BITMAPFILEHEADER *H)
@@ -625,6 +625,7 @@ void leituraInfoHeader(FILE *F, BITMAPINFOHEADER *INFO_H)
 void printHeaders(BITMAPFILEHEADER *FileHeader, BITMAPINFOHEADER *InfoHeader)
 {
     /*system("cls");*/
+    /* Debug print disabled:
     printf("*************** File Header ***************\n\n");
 
     printf("Magic number for file: %x\n", FileHeader->Type);
@@ -646,6 +647,7 @@ void printHeaders(BITMAPFILEHEADER *FileHeader, BITMAPINFOHEADER *InfoHeader)
     printf("Numberof important colors: %d\n", InfoHeader->ImportantColours);
 
     system("pause");
+    */
 }
 
 Pixel **loadBMPImage(FILE *input, BITMAPFILEHEADER *FileHeader, BITMAPINFOHEADER *InfoHeader)
