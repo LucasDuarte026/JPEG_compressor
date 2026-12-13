@@ -1,0 +1,543 @@
+{
+  "environment": {
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "python_version": "3.14.4",
+    "dataset_seed": 42,
+    "dataset_count": 100,
+    "quality": 75
+  },
+  "overall": {
+    "c_ms": {
+      "n": 100,
+      "mean": 294.347123,
+      "std": 221.90982536540972,
+      "min": 42.2348,
+      "p25": 51.756325000000004,
+      "p50": 255.9336,
+      "p75": 552.6497,
+      "iqr": 500.89337500000005,
+      "p95": 614.867905,
+      "p99": 646.083335,
+      "max": 653.9276
+    },
+    "rust_ms": {
+      "n": 100,
+      "mean": 68.350539,
+      "std": 48.92376670222269,
+      "min": 10.7804,
+      "p25": 14.030075,
+      "p50": 58.3759,
+      "p75": 120.58335000000001,
+      "iqr": 106.55327500000001,
+      "p95": 139.72796499999998,
+      "p99": 157.950681,
+      "max": 158.6319
+    },
+    "speedup": {
+      "n": 100,
+      "mean": 4.15637,
+      "std": 0.6853298805331015,
+      "min": 2.2792,
+      "p25": 3.6620749999999997,
+      "p50": 4.144349999999999,
+      "p75": 4.6486,
+      "iqr": 0.9865250000000003,
+      "p95": 4.98896,
+      "p99": 5.822386000000001,
+      "max": 5.9992
+    },
+    "speedup_geometric_mean": 4.097464949073713,
+    "speedup_bootstrap_ci95": {
+      "median": 4.144349999999999,
+      "ci95_low": 4.0508,
+      "ci95_high": 4.392950000000001,
+      "resamples": 2000,
+      "seed": 42
+    }
+  },
+  "strata": {
+    "small": {
+      "c_ms": {
+        "n": 34,
+        "mean": 49.235217647058825,
+        "std": 3.3763850803171485,
+        "min": 42.2348,
+        "p25": 47.011875,
+        "p50": 48.8014,
+        "p75": 51.756325000000004,
+        "iqr": 4.7444500000000005,
+        "p95": 55.28224999999999,
+        "p99": 56.939868000000004,
+        "max": 57.0555
+      },
+      "rust_ms": {
+        "n": 34,
+        "mean": 13.440120588235294,
+        "std": 2.045554931860851,
+        "min": 10.7804,
+        "p25": 11.760849999999998,
+        "p50": 13.413799999999998,
+        "p75": 14.030075,
+        "iqr": 2.2692250000000023,
+        "p95": 17.42416,
+        "p99": 18.930268000000005,
+        "max": 19.564
+      },
+      "speedup": {
+        "n": 34,
+        "mean": 3.710935294117647,
+        "std": 0.3612057273970837,
+        "min": 2.9164,
+        "p25": 3.4740249999999997,
+        "p50": 3.7674,
+        "p75": 4.04035,
+        "iqr": 0.5663250000000004,
+        "p95": 4.177239999999999,
+        "p99": 4.285851,
+        "max": 4.3008
+      },
+      "speedup_geometric_mean": 3.693366795104516
+    },
+    "medium": {
+      "c_ms": {
+        "n": 33,
+        "mean": 261.2708181818182,
+        "std": 44.92354707629991,
+        "min": 203.257,
+        "p25": 232.3448,
+        "p50": 257.1352,
+        "p75": 273.4235,
+        "iqr": 41.0787,
+        "p95": 312.76204,
+        "p99": 414.04005599999994,
+        "max": 459.6134
+      },
+      "rust_ms": {
+        "n": 33,
+        "mean": 65.58804545454545,
+        "std": 19.987755068448955,
+        "min": 40.4043,
+        "p25": 50.1987,
+        "p50": 59.1245,
+        "p75": 76.612,
+        "iqr": 26.413299999999992,
+        "p95": 101.22626,
+        "p99": 114.481292,
+        "max": 120.4787
+      },
+      "speedup": {
+        "n": 33,
+        "mean": 4.207984848484848,
+        "std": 0.9231834917559767,
+        "min": 2.2792,
+        "p25": 3.4977,
+        "p50": 4.3647,
+        "p75": 4.706,
+        "iqr": 1.2083000000000004,
+        "p95": 5.786759999999999,
+        "p99": 5.942048,
+        "max": 5.9992
+      },
+      "speedup_geometric_mean": 4.1022018740201
+    },
+    "large": {
+      "c_ms": {
+        "n": 33,
+        "mean": 579.9629666666667,
+        "std": 35.070107859228436,
+        "min": 522.2844,
+        "p25": 553.8929,
+        "p50": 577.3715,
+        "p75": 606.9762,
+        "iqr": 53.083299999999895,
+        "p95": 639.29754,
+        "p99": 651.39208,
+        "max": 653.9276
+      },
+      "rust_ms": {
+        "n": 33,
+        "mean": 127.68740303030303,
+        "std": 12.602059160844629,
+        "min": 106.8885,
+        "p25": 120.7395,
+        "p50": 124.3155,
+        "p75": 135.3263,
+        "iqr": 14.586799999999997,
+        "p95": 151.89177999999998,
+        "p99": 158.411708,
+        "max": 158.6319
+      },
+      "speedup": {
+        "n": 33,
+        "mean": 4.563687878787879,
+        "std": 0.28565047671671207,
+        "min": 3.9368,
+        "p25": 4.3886,
+        "p50": 4.6067,
+        "p75": 4.7554,
+        "iqr": 0.36679999999999957,
+        "p95": 4.9029799999999994,
+        "p99": 5.06196,
+        "max": 5.125
+      },
+      "speedup_geometric_mean": 4.554835754896264
+    }
+  },
+  "ablation_15": {
+    "images": [
+      "img_001.bmp",
+      "img_002.bmp",
+      "img_003.bmp",
+      "img_004.bmp",
+      "img_005.bmp",
+      "img_035.bmp",
+      "img_036.bmp",
+      "img_037.bmp",
+      "img_038.bmp",
+      "img_039.bmp",
+      "img_068.bmp",
+      "img_069.bmp",
+      "img_070.bmp",
+      "img_071.bmp",
+      "img_072.bmp"
+    ],
+    "overall_mean_ms": {
+      "c_o3_encode_only": 271.7017158666667,
+      "rust_scalar_1t": 104.43619126666667,
+      "rust_simd_1t": 98.70998566666667,
+      "rust_simd_rayon": 57.9382464
+    },
+    "overall_median_ms": {
+      "c_o3_encode_only": 219.315347,
+      "rust_scalar_1t": 87.165266,
+      "rust_simd_1t": 82.771854,
+      "rust_simd_rayon": 52.671404
+    },
+    "by_stratum_mean_ms": {
+      "small": {
+        "c_o3_encode_only": 48.779573,
+        "rust_scalar_1t": 19.6837952,
+        "rust_simd_1t": 17.888445,
+        "rust_simd_rayon": 12.2133298
+      },
+      "medium": {
+        "c_o3_encode_only": 221.2877778,
+        "rust_scalar_1t": 85.1903608,
+        "rust_simd_1t": 81.0811878,
+        "rust_simd_rayon": 48.2622358
+      },
+      "large": {
+        "c_o3_encode_only": 545.0377968,
+        "rust_scalar_1t": 208.4344178,
+        "rust_simd_1t": 197.1603242,
+        "rust_simd_rayon": 113.3391736
+      }
+    },
+    "rows": [
+      {
+        "image": "img_001.bmp",
+        "stratum": "small",
+        "c_o3_encode_only": 50.129551,
+        "rust_scalar_1t": 20.50523,
+        "rust_simd_1t": 18.729552,
+        "rust_simd_rayon": 12.367745
+      },
+      {
+        "image": "img_002.bmp",
+        "stratum": "small",
+        "c_o3_encode_only": 46.154585,
+        "rust_scalar_1t": 18.593563,
+        "rust_simd_1t": 16.282718,
+        "rust_simd_rayon": 12.166488
+      },
+      {
+        "image": "img_003.bmp",
+        "stratum": "small",
+        "c_o3_encode_only": 48.5492,
+        "rust_scalar_1t": 20.090739,
+        "rust_simd_1t": 17.198018,
+        "rust_simd_rayon": 11.827968
+      },
+      {
+        "image": "img_004.bmp",
+        "stratum": "small",
+        "c_o3_encode_only": 50.967047,
+        "rust_scalar_1t": 20.212767,
+        "rust_simd_1t": 18.388932,
+        "rust_simd_rayon": 13.651851
+      },
+      {
+        "image": "img_005.bmp",
+        "stratum": "small",
+        "c_o3_encode_only": 48.097482,
+        "rust_scalar_1t": 19.016677,
+        "rust_simd_1t": 18.843005,
+        "rust_simd_rayon": 11.052597
+      },
+      {
+        "image": "img_035.bmp",
+        "stratum": "medium",
+        "c_o3_encode_only": 206.984192,
+        "rust_scalar_1t": 74.82596,
+        "rust_simd_1t": 69.603528,
+        "rust_simd_rayon": 37.977096
+      },
+      {
+        "image": "img_036.bmp",
+        "stratum": "medium",
+        "c_o3_encode_only": 219.315347,
+        "rust_scalar_1t": 87.165266,
+        "rust_simd_1t": 82.771854,
+        "rust_simd_rayon": 52.671404
+      },
+      {
+        "image": "img_037.bmp",
+        "stratum": "medium",
+        "c_o3_encode_only": 232.574015,
+        "rust_scalar_1t": 97.911801,
+        "rust_simd_1t": 98.490616,
+        "rust_simd_rayon": 59.249683
+      },
+      {
+        "image": "img_038.bmp",
+        "stratum": "medium",
+        "c_o3_encode_only": 208.109459,
+        "rust_scalar_1t": 75.254814,
+        "rust_simd_1t": 70.859231,
+        "rust_simd_rayon": 37.448805
+      },
+      {
+        "image": "img_039.bmp",
+        "stratum": "medium",
+        "c_o3_encode_only": 239.455876,
+        "rust_scalar_1t": 90.793963,
+        "rust_simd_1t": 83.68071,
+        "rust_simd_rayon": 53.964191
+      },
+      {
+        "image": "img_068.bmp",
+        "stratum": "large",
+        "c_o3_encode_only": 542.061151,
+        "rust_scalar_1t": 197.943647,
+        "rust_simd_1t": 201.579892,
+        "rust_simd_rayon": 103.680666
+      },
+      {
+        "image": "img_069.bmp",
+        "stratum": "large",
+        "c_o3_encode_only": 539.194516,
+        "rust_scalar_1t": 204.783751,
+        "rust_simd_1t": 186.658863,
+        "rust_simd_rayon": 108.688641
+      },
+      {
+        "image": "img_070.bmp",
+        "stratum": "large",
+        "c_o3_encode_only": 549.34528,
+        "rust_scalar_1t": 220.976816,
+        "rust_simd_1t": 208.841905,
+        "rust_simd_rayon": 125.374253
+      },
+      {
+        "image": "img_071.bmp",
+        "stratum": "large",
+        "c_o3_encode_only": 543.799682,
+        "rust_scalar_1t": 203.876378,
+        "rust_simd_1t": 188.999823,
+        "rust_simd_rayon": 106.037142
+      },
+      {
+        "image": "img_072.bmp",
+        "stratum": "large",
+        "c_o3_encode_only": 550.788355,
+        "rust_scalar_1t": 214.591497,
+        "rust_simd_1t": 199.721138,
+        "rust_simd_rayon": 122.915166
+      }
+    ]
+  },
+  "psnr_sweep": [
+    {
+      "image": "cano.bmp",
+      "quality": 25,
+      "width": 512,
+      "height": 512,
+      "input_bytes": 1048632,
+      "jpg_bytes": 18837,
+      "compression_ratio": 55.6687,
+      "size_pct": 1.8,
+      "psnr_db": 27.355,
+      "rust_ms": 47.8565
+    },
+    {
+      "image": "cano.bmp",
+      "quality": 50,
+      "width": 512,
+      "height": 512,
+      "input_bytes": 1048632,
+      "jpg_bytes": 27121,
+      "compression_ratio": 38.6649,
+      "size_pct": 2.59,
+      "psnr_db": 29.1683,
+      "rust_ms": 24.2321
+    },
+    {
+      "image": "cano.bmp",
+      "quality": 75,
+      "width": 512,
+      "height": 512,
+      "input_bytes": 1048632,
+      "jpg_bytes": 38579,
+      "compression_ratio": 27.1814,
+      "size_pct": 3.68,
+      "psnr_db": 31.2812,
+      "rust_ms": 15.8795
+    },
+    {
+      "image": "colors.bmp",
+      "quality": 25,
+      "width": 800,
+      "height": 600,
+      "input_bytes": 1440054,
+      "jpg_bytes": 13628,
+      "compression_ratio": 105.6688,
+      "size_pct": 0.95,
+      "psnr_db": 30.8081,
+      "rust_ms": 23.8106
+    },
+    {
+      "image": "colors.bmp",
+      "quality": 50,
+      "width": 800,
+      "height": 600,
+      "input_bytes": 1440054,
+      "jpg_bytes": 16216,
+      "compression_ratio": 88.8045,
+      "size_pct": 1.13,
+      "psnr_db": 32.0862,
+      "rust_ms": 19.5144
+    },
+    {
+      "image": "colors.bmp",
+      "quality": 75,
+      "width": 800,
+      "height": 600,
+      "input_bytes": 1440054,
+      "jpg_bytes": 18849,
+      "compression_ratio": 76.3995,
+      "size_pct": 1.31,
+      "psnr_db": 32.7672,
+      "rust_ms": 19.7391
+    },
+    {
+      "image": "sorvete.bmp",
+      "quality": 25,
+      "width": 1920,
+      "height": 1920,
+      "input_bytes": 11059254,
+      "jpg_bytes": 81218,
+      "compression_ratio": 136.1675,
+      "size_pct": 0.73,
+      "psnr_db": 39.0174,
+      "rust_ms": 102.8464
+    },
+    {
+      "image": "sorvete.bmp",
+      "quality": 50,
+      "width": 1920,
+      "height": 1920,
+      "input_bytes": 11059254,
+      "jpg_bytes": 93647,
+      "compression_ratio": 118.0951,
+      "size_pct": 0.85,
+      "psnr_db": 40.4837,
+      "rust_ms": 102.8749
+    },
+    {
+      "image": "sorvete.bmp",
+      "quality": 75,
+      "width": 1920,
+      "height": 1920,
+      "input_bytes": 11059254,
+      "jpg_bytes": 109815,
+      "compression_ratio": 100.708,
+      "size_pct": 0.99,
+      "psnr_db": 41.877,
+      "rust_ms": 102.6271
+    },
+    {
+      "image": "paisagem2.bmp",
+      "quality": 25,
+      "width": 5472,
+      "height": 3648,
+      "input_bytes": 59888850,
+      "jpg_bytes": 1441743,
+      "compression_ratio": 41.5392,
+      "size_pct": 2.41,
+      "psnr_db": 35.9139,
+      "rust_ms": 580.2827
+    },
+    {
+      "image": "paisagem2.bmp",
+      "quality": 50,
+      "width": 5472,
+      "height": 3648,
+      "input_bytes": 59888850,
+      "jpg_bytes": 1875006,
+      "compression_ratio": 31.9406,
+      "size_pct": 3.13,
+      "psnr_db": 39.2587,
+      "rust_ms": 614.2628
+    },
+    {
+      "image": "paisagem2.bmp",
+      "quality": 75,
+      "width": 5472,
+      "height": 3648,
+      "input_bytes": 59888850,
+      "jpg_bytes": 2359035,
+      "compression_ratio": 25.387,
+      "size_pct": 3.94,
+      "psnr_db": 44.2533,
+      "rust_ms": 605.7919
+    },
+    {
+      "image": "lago2.bmp",
+      "quality": 25,
+      "width": 6000,
+      "height": 4000,
+      "input_bytes": 72003282,
+      "jpg_bytes": 1583504,
+      "compression_ratio": 45.4709,
+      "size_pct": 2.2,
+      "psnr_db": 32.0013,
+      "rust_ms": 685.7591
+    },
+    {
+      "image": "lago2.bmp",
+      "quality": 50,
+      "width": 6000,
+      "height": 4000,
+      "input_bytes": 72003282,
+      "jpg_bytes": 2668713,
+      "compression_ratio": 26.9805,
+      "size_pct": 3.71,
+      "psnr_db": 35.158,
+      "rust_ms": 774.0927
+    },
+    {
+      "image": "lago2.bmp",
+      "quality": 75,
+      "width": 6000,
+      "height": 4000,
+      "input_bytes": 72003282,
+      "jpg_bytes": 3448026,
+      "compression_ratio": 20.8825,
+      "size_pct": 4.79,
+      "psnr_db": 46.9832,
+      "rust_ms": 825.727
+    }
+  ]
+}
